@@ -1,0 +1,203 @@
+{
+    "layer": "top",
+	  "margin-top": "15px",
+    
+    "height": 24,
+    "spacing": 5,
+
+    "modules-left": ["custom/arch-logo", "custom/separator", "hyprland/workspaces", "custom/separator", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/temperature","custom/separator", "pulseaudio", "battery", "hyprland/language","custom/separator", "custom/wifi", "bluetooth","custom/separator", "custom/power" ],
+
+   "custom/separator": {
+	  "format": "|",
+      "tooltip": false,
+   },
+
+   "custom/arch-logo": {
+      "format": " ",
+      "tooltip": false,
+	  "on-click": "~/.config/scripts/app-menu.sh",
+    },
+	
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9"
+
+        },
+        "icon-size": 10,
+        "sort-by-number": true,
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+        }
+    },
+
+	"hyprland/window": {
+    "swap-icon-label": false,
+    "format": "{}",
+    "tooltip": false,
+	"max-length": 30,
+    "min-length": 5,
+
+    "rewrite": {
+      // ────────────────────────────────────────────────────────── desktop ───
+      "": 
+        "<span foreground='#8aadf4'> </span> Hyprland",
+
+      // ───────────────────────────────────────────────────────── terminal ───
+
+      "~": "  Terminal",
+      "kitty": "  Terminal",
+
+      // ────────────────────────────────────────────────────────── browser ───
+
+      "(.*)Mozilla Firefox": 
+        "<span foreground='#ed8796'>󰈹 </span> Firefox",
+      "(.*) — Mozilla Firefox": 
+        "<span foreground='#ed8796'>󰈹 </span> $1",
+
+      // ────────────────────────────────────────────────────── development ───
+
+      "(.*) - Visual Studio Code": 
+        "<span foreground='#8aadf4'>󰨞 </span> $1",
+      "(.*)Visual Studio Code": 
+        "<span foreground='#8aadf4'>󰨞 </span> Visual Studio Code",
+
+      "nvim": 
+        "<span foreground='#a6da95'> </span> Neovim",
+      "nvim (.*)": 
+        "<span foreground='#a6da95'> </span> $1",
+
+      "vim": 
+        "<span foreground='#a6da95'> </span> Vim",
+      "vim (.*)": 
+        "<span foreground='#a6da95'> </span> $1",
+
+      // ─────────────────────────────────────────────────────────── social ───
+
+      "• Discord(.*)": "Discord$1",
+      "(.*)Discord(.*)": 
+        "<span foreground='#8aadf4'> </span> $1Discord$2",
+
+      "vesktop": 
+        "<span foreground='#8aadf4'> </span> Discord",
+		
+	 "• Telegram(.*)": "Telegram$1",
+      "(.*)Telegram(.*)": 
+        "<span foreground='#8aadf4'></span> $1Telegram$2",
+
+      "vesktop": 
+        "<span foreground='#8aadf4'> </span> Telegram",
+	
+
+      // ─────────────────────────────────────────────────────────── system ───
+      "Authenticate": "  Authenticate"
+    }
+  },
+
+
+    "clock": {
+		"tooltip": false,
+        "format": "󰸗  {:%d.%m.%Y | %H:%M}  "
+    },
+
+    "pulseaudio": {
+		"format": "{icon} {volume}%",
+		"format-bluetooth": "󰂰 {volume}%",
+		"format-muted": "󰝟  {volume}%",
+		"format-icons": {
+			"headphones": " ",
+			"phone": " ",
+			"phone-muted": " ",
+			"portable": " ",
+			"default": " "
+		},
+		"scroll-step": 1,
+	},
+
+    "battery": {
+        "bat": "BAT1",
+        "interval": 60,
+        "format": "{icon}  {capacity}%",
+        "format-icons": [
+			"<span></span>",//cc421e
+			"<span></span>",//cc421e
+			"<span></span>",//cc7755
+			"<span></span>",//ffffa5
+			"<span></span>"//36cc61
+		],
+    },
+
+    "custom/temperature": {
+		"exec": "~/.config/scripts/cpu-temp.sh",
+		"return-type": "json",
+		"format": "{}",
+		"interval": 5,
+		"min-length": 8,
+		"max-length": 8
+    },
+
+    "custom/wifi": {
+		"exec": "~/.config/scripts/wifi-status.sh",
+		"return-type": "json",
+		"format": "{}",
+		"on-click": "~/.config/scripts/wifi-menu.sh",
+		"interval": 1,
+		"min-length": 1,
+		"max-length": 1
+	 },		
+
+    "bluetooth": {
+		"format": "󰂰",
+		"format-disabled": "󰂲",
+		"format-connected": "󰂱",
+		"format-connected-battery": "󰂱",
+
+		"tooltip-format": 
+		  "{num_connections} connected",
+		"tooltip-format-disabled": 
+		  "Bluetooth Disabled",
+		"tooltip-format-connected": 
+		  "{device_enumerate}",
+		"tooltip-format-enumerate-connected": 
+		  "{device_alias}",
+		"tooltip-format-enumerate-connected-battery": 
+		  ":: {device_alias}: 󱊣 {device_battery_percentage}%",
+
+		"interval": 1,
+		"min-length": 1,
+		"max-length": 1
+  },
+
+    "hyprland/language": {
+		"format": "  {}",
+		"format-ru": "RU",
+		"format-en": "US"
+},
+
+    "custom/power": {
+		"format": " ",
+		"tooltip": false,
+		// "tooltip-format": "Power Menu",
+		"on-click": "~/.config/scripts/power-menu.sh"
+},
+
+    "tray": {
+}
+	
+    
+}

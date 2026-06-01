@@ -1,0 +1,22 @@
+background_opacity 0.90
+# background #191923
+# foreground #bcc5ff
+
+font_family      MesloLGS NF
+bold_font        MesloLGS NF Bold
+italic_font      MesloLGS NF Italic
+bold_italic_font MesloLGS NF Bold Italic
+
+shell zsh
+
+# Sinkronisasi sudut bulat dengan Window Manager
+placement_strategy center
+window_margin_width 4
+window_padding_width 4
+hide_window_decorations yes
+
+
+# BEGIN_KITTY_THEME
+# Everforest Dark Hard
+include current-theme.conf
+# END_KITTY_THEME

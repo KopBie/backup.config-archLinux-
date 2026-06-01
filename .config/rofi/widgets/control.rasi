@@ -1,0 +1,56 @@
+configuration {
+    show-icons:                 false;
+}
+
+* {
+    font:                       "JetBrainsMono Nerd Font 10";
+    background:                 #1e1e2e;
+    background-alt:             #313244;
+    foreground:                 #cdd6f4;
+    selected:                   #b4befe;
+}
+
+window {
+    transparency:               "real";
+    location:                   northeast;
+    anchor:                     northeast;
+    x-offset:                   -20px;
+    y-offset:                   60px;
+    width:                      350px;
+    border-radius:              24px;
+    background-color:           @background;
+}
+
+mainbox {
+    background-color:           transparent;
+    children:                   [ listview ];
+    padding:                    20px;
+}
+
+listview {
+    background-color:           transparent;
+    columns:                    2;
+    lines:                      3;
+    spacing:                    15px;
+    layout:                     vertical;
+}
+
+element {
+    background-color:           @background-alt;
+    text-color:                 @foreground;
+    orientation:                horizontal;
+    border-radius:              999px; /* Membuat bentuk tombol menjadi kapsul lonjong sempurna */
+    padding:                    12px 24px;
+}
+
+element selected {
+    background-color:           @selected;
+    text-color:                 @background;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.5;
+}

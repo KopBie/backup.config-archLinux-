@@ -1,0 +1,51 @@
+/* Power menu */
+
+* {
+  /* Основные цвета */
+  main-bg:        rgba(35, 35, 50, 0.45);
+  selected-bg:    rgba(35, 35, 50, 0.45);
+  main-fg:        #bcc5ff;
+  main-br:        #666699;
+
+  alternate-normal-background: @main-bg;
+  background:                  @main-bg;
+  foreground:                  @main-fg;
+  selected-background:         @selected-bg;
+  selected-normal-background:  @selected-bg;
+
+}
+
+
+configuration {
+  font:                     "JetBrainsMono Nerd Font Bold 15";
+  hover-select:             true;
+  me-select-entry:          "MousePrimary";
+  me-accept-entry:          "!MousePrimary";
+}
+
+/* Window */
+
+window {
+  location:                 center;
+  anchor:                   center;
+  width:                    170px;
+  border:                   1px;
+  border-radius:            0px;
+  border-color:             @main-br;
+  children:                 [ mainbox ];
+}
+
+mainbox {
+  children:                 [listview];
+}
+
+/* List */
+
+listview {
+  columns:                  1;
+  border:                   none;
+  lines:                    4;
+  scrollbar: false;
+}
+
+

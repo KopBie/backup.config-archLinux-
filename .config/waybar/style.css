@@ -1,0 +1,79 @@
+@define-color foreground #d3f3b6; 
+@define-color main-background rgba(35, 35, 50, 0.4);
+@define-color item-background rgba(80,80,100,0.0);
+@define-color border #666699;
+
+* {
+  font-family: JetBrainsMono Nerd Font;
+  font-size: 13px;
+	padding: 0;
+	font-weight: bold;
+}
+
+.modules-right, .modules-left, .modules-center {
+	background: transparent;
+	border-radius: 10px;
+
+}
+
+#waybar {
+	background: rgba(0, 0, 0, 0.4);
+	border-color: @border;
+	border-width: 0px;
+	border-radius: 0px 0px 12px 12px;
+	border-style: solid;
+	border-color: @border;
+	color: @foreground;
+}
+
+
+#workspaces button {
+    color: @foreground;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+}
+
+
+#workspaces button:hover {
+  background: @item-background;
+  text-shadow: none;
+  border-radius: 15px;
+}
+
+#workspaces button.active {
+  border-radius: 15px;
+  background: rgba(225, 225, 225, 0.20);
+  text-shadow: none;
+}
+
+#custom-arch-logo {
+	font-size: 17px;
+	color: #d3f3b6;
+	padding-right: 10px;
+	padding-left: 10px;
+	margin-top: 3px;
+	margin-bottom: 3px;
+	border-radius: 10px;
+}
+
+#custom-separator {
+	color: #d3f3b6;
+}
+
+#workspaces,
+#window,
+#custom-temperature,
+#clock,
+#pulseaudio,
+#battery,
+#language,
+#custom-wifi,
+#bluetooth,
+#custom-power {
+	padding-right: 10px;
+	padding-left: 10px;
+	margin-top: 3px;
+	margin-bottom: 3px;
+	border-radius: 10px;
+	color: @foreground;
+}
